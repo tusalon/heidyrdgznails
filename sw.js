@@ -1,6 +1,7 @@
 // sw.js - Service Worker para Heidy RDGZNails
 
-const CACHE_NAME = 'heidyrdgznails-v1';
+const CACHE_NAME = 'heidyrdgznails-v2';
+const CACHE_PREFIX = 'heidyrdgznails-';
 const urlsToCache = [
   '/heidyrdgznails/',
   '/heidyrdgznails/index.html',
@@ -58,7 +59,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
             console.log('🗑️ 🗑️ Eliminando cache antiguo:', cacheName);
             return caches.delete(cacheName);
           }

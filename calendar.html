@@ -122,7 +122,7 @@
         function buildICS(booking, businessName) {
             const now = new Date();
             const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
-            const uid = `${booking.id || Date.now()}@exoticnailsbyyuly`;
+            const uid = `${booking.id || Date.now()}@heidyrdgznails`;
             const start = formatDateTime(booking.fecha, booking.hora_inicio);
             const end = formatDateTime(booking.fecha, booking.hora_fin);
             const professional = booking.profesional_nombre || booking.trabajador_nombre || 'No asignada';
